@@ -5,6 +5,7 @@
 1. 從公開資料集下載繁體中文語料並預處理成 UTF-8 純文字。
 2. 以 Aho–Corasick 單次掃描大型語料，重整指定 Rime 詞典內任意字數詞語的詞頻。
 3. 將語料統計成字符 2–6 gram，輸出 librime-octagram 可使用的 `.gram` 模型。
+4. 從粵語語料挖掘現有 Rime 詞典尚未收錄的候選詞語。
 
 Repository **不包含語料、索引、模型、憑證或本機 Rime 詞典**。大型輸出預設寫入 `work/` 或 `out/`，並由 `.gitignore` 排除。
 
@@ -102,11 +103,46 @@ python .\corpus\build_corpus.py --preprocess-only --work-dir <WORK_DIR>
 
 產生的 `.gram` 需放進 Rime 使用者資料夾，並在對應 schema 的 grammar 設定中引用；實際設定名稱取決於所使用的 Rime distribution 與 schema。
 
+## 4. 提取 Rime 詞典未收錄的粵語詞語
+
+`phrase-mining/process_yue_datasets.py` 會先清理及近似去重粵語 CSV 語料，載入指定資料夾內所有 Rime YAML 詞條作為「已知詞」，再由 Rust backend 斷詞、統計候選片段及左右語境。只有未出現在已知詞集合、並通過詞頻、PMI、左右 entropy 與邊緣碎片檢查的候選詞才會輸出。
+
+```powershell
+python .\phrase-mining\process_yue_datasets.py `
+  --dataset-dir <YUE_CSV_DIRECTORY> `
+  --rime-dictionary-dir <RIME_YAML_DIRECTORY> `
+  --work-dir <LARGE_WORK_DIRECTORY> `
+  --output-dir .\out\phrase-mining
+```
+
+如有不屬於 Rime YAML 的額外已知詞表，可重複使用 `--dictionary`；檔案每行第一個 tab 欄位會視為詞語：
+
+```powershell
+python .\phrase-mining\process_yue_datasets.py `
+  --dataset-dir <YUE_CSV_DIRECTORY> `
+  --rime-dictionary-dir <RIME_YAML_DIRECTORY> `
+  --dictionary <EXTRA_DICTIONARY_1> `
+  --dictionary <EXTRA_DICTIONARY_2>
+```
+
+預設輸出條件為詞頻 `>=100`、PMI `>=4`、左右 entropy 均 `>=1.5`，候選字數預設為 2–10。主要輸出：
+
+- `yue.unknown_ngrams.f_ge_100.txt`：最終未收錄候選詞及詞頻。
+- `yue.unknown_ngrams.scored.tsv`：候選詞的詞頻、PMI 與左右 entropy，方便檢查。
+- `yue.processing_report.json`：資料量、過濾條件及執行統計。
+- `yue.deduplicated.preprocessed.txt`：去重後語料；檔案可能很大，不應提交 Git。
+
+Rust backend 會在第一次執行時自動以 release mode 編譯。中斷後使用相同參數重跑會沿用完成的 token cache、分片和 checkpoint；只有確定要捨棄進度時才加 `--restart`。預設會以 OpenCC `STCharacters` 排除簡體專用字；若無法自動找到 OpenCC，可傳入 `--opencc-character-dictionary <PATH>`，或以 `--no-filter-simplified` 停用此過濾。
+
+大型語料的暫存資料可能遠大於輸出，建議把 `--work-dir` 放在空間充足的 SSD。預設要求至少 64 GiB 可用空間，可用 `--min-free-gib` 調整。
+
 ## 驗證
 
 ```powershell
 python -m py_compile .\corpus\build_corpus.py
+python -m py_compile .\phrase-mining\process_yue_datasets.py
 python .\corpus\build_corpus.py --help
 cargo test --manifest-path .\frequency\Cargo.toml
 cargo test --manifest-path .\rime-gram\Cargo.toml
+cargo test --manifest-path .\phrase-mining\yue-phrase-miner\Cargo.toml
 ```

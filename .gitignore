@@ -29,6 +29,7 @@ processed/
 *.jsonl
 *.jsonl.zst
 *.csv
+!tests/**/*.csv
 *.tsv
 *.bin
 *.partial
