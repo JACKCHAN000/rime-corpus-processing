@@ -1,0 +1,112 @@
+# RIME 繁體中文語料處理工具
+
+這個 repository 整理三條可獨立使用的流程：
+
+1. 從公開資料集下載繁體中文語料並預處理成 UTF-8 純文字。
+2. 以 Aho–Corasick 單次掃描大型語料，重整指定 Rime 詞典內任意字數詞語的詞頻。
+3. 將語料統計成字符 2–6 gram，輸出 librime-octagram 可使用的 `.gram` 模型。
+
+Repository **不包含語料、索引、模型、憑證或本機 Rime 詞典**。大型輸出預設寫入 `work/` 或 `out/`，並由 `.gitignore` 排除。
+
+## 需求
+
+- Python 3.10 或以上
+- Rust stable toolchain（`cargo`）
+- Git（下載清單若加入 GitHub repository 時才需要）
+- 建立 Rime `.gram` 時，另需 [rime-build-grammar](https://github.com/gaboolic/rime-build-grammar) 的 `build_grammar` executable
+
+在 repository 根目錄建立 Python virtual environment 並安裝依賴：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r .\requirements.txt
+```
+
+編譯兩個 Rust 工具：
+
+```powershell
+cargo build --release --manifest-path .\frequency\Cargo.toml
+cargo build --release --manifest-path .\rime-gram\Cargo.toml
+```
+
+## 1. 下載及預處理語料
+
+預設資料來源列於 [`data/sources.txt`](data/sources.txt)。執行：
+
+```powershell
+python .\corpus\build_corpus.py
+```
+
+預設輸出：
+
+- `work/corpus/raw/`：下載的原始資料
+- `work/corpus/processed/corpus.txt`：每行一筆的清理後 UTF-8 語料
+- `work/corpus/processed/manifest.json`：來源檔與處理統計
+
+指定工作目錄或來源清單：
+
+```powershell
+python .\corpus\build_corpus.py --work-dir <WORK_DIR> --links <SOURCES_FILE>
+python .\corpus\build_corpus.py --download-only --work-dir <WORK_DIR>
+python .\corpus\build_corpus.py --preprocess-only --work-dir <WORK_DIR>
+```
+
+清理會正規化空白、移除 URL、email 與控制字元，並略過中文字數不足的內容。可用 `--min-chinese-chars` 調整最低中文字數。重新執行下載流程時，Hugging Face Hub 會沿用已下載內容；使用前請自行確認資料集的授權與使用條款。
+
+## 2. 單次掃描語料並重整任意字數詞頻
+
+來源可以是含 YAML header 的 Rime dictionary，或每行為 `詞語<TAB>編碼<TAB>詞頻` 的純文字檔：
+
+```powershell
+.\frequency\target\release\rime-frequency.exe `
+  --corpus .\work\corpus\processed\corpus.txt `
+  --source <RIME_DICT_OR_TXT> `
+  --output .\work\base.reprocessed.txt `
+  --filtered-output .\work\base.filtered.txt
+```
+
+工具把來源詞典內不重複的非空 CJK 詞語全部放入 Aho–Corasick matcher，不限制字數，再以 memory map 順序掃描整份語料一次。它會計算所有重疊匹配，例如「香港香港」包含兩次「香港」；不會建立巨大的完整 n-gram 索引，也不提供任意詞的後續互動查詢。
+
+`--low-frequency-threshold` 控制一般低頻過濾，`--same-code-filter-threshold` 則處理編碼由同一字元重複組成的詞條。加上 `--keep-filtered` 可把被過濾詞條以詞頻 1 放回主要輸出。
+
+## 3. 建立 Rime 2–6 gram
+
+先用小型語料或 `--skip-build` 驗證統計流程：
+
+```powershell
+.\rime-gram\target\release\rime-char-gram-builder.exe `
+  --corpus .\tests\sample_corpus.txt `
+  --work-dir .\work\rime-gram-smoke `
+  --output-dir .\out\smoke `
+  --min-count-2 1 `
+  --min-count-3 1 `
+  --min-count-4 1 `
+  --min-count-5 1 `
+  --min-count-6 1 `
+  --shards 16 `
+  --skip-build
+```
+
+正式建立 `.gram` 時傳入清理後語料及另行取得的 `build_grammar`：
+
+```powershell
+.\rime-gram\target\release\rime-char-gram-builder.exe `
+  --corpus .\work\corpus\processed\corpus.txt `
+  --work-dir <LARGE_WORK_DIR> `
+  --output-dir <OUTPUT_DIR> `
+  --build-grammar <BUILD_GRAMMAR_EXECUTABLE>
+```
+
+輸出包括 `<language>.2_6gram.tsv` 與 `<language>.gram`。預設語言名稱為 `zh-hant-quick-2-6`，各長度的最低詞頻可用 `--min-count-2` 至 `--min-count-6` 調整。大型語料會產生大量暫存分片，建議把 `--work-dir` 放在空間充足的 SSD；中斷後以相同參數重跑即可重用完成的分片，只有確定要清除 checkpoint 時才使用 `--restart`。
+
+產生的 `.gram` 需放進 Rime 使用者資料夾，並在對應 schema 的 grammar 設定中引用；實際設定名稱取決於所使用的 Rime distribution 與 schema。
+
+## 驗證
+
+```powershell
+python -m py_compile .\corpus\build_corpus.py
+python .\corpus\build_corpus.py --help
+cargo test --manifest-path .\frequency\Cargo.toml
+cargo test --manifest-path .\rime-gram\Cargo.toml
+```

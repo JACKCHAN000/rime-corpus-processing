@@ -1,0 +1,4 @@
+https://huggingface.co/datasets/liswei/Taiwan-Text-Excellence-2B
+https://huggingface.co/datasets/yuhuanstudio/PTT-pretrain-zhtw
+https://huggingface.co/datasets/agentlans/traditional-chinese
+https://huggingface.co/datasets/SolarisCipher/hk_content_corpus

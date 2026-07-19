@@ -1,0 +1,5 @@
+huggingface_hub>=0.23
+ijson>=3.2
+pyarrow>=15
+tqdm>=4.66
+zstandard>=0.22
