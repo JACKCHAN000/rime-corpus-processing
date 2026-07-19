@@ -27,7 +27,7 @@ struct Args {
     #[arg(long, default_value = "out")]
     output_dir: PathBuf,
 
-    #[arg(long, default_value = "zh-hant-quick-2-6")]
+    #[arg(long, default_value = "zh-hant-cantonese")]
     language: String,
 
     #[arg(long, default_value_t = 750)]

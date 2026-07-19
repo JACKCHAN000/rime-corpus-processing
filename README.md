@@ -99,9 +99,24 @@ python .\corpus\build_corpus.py --preprocess-only --work-dir <WORK_DIR>
   --build-grammar <BUILD_GRAMMAR_EXECUTABLE>
 ```
 
-輸出包括 `<language>.2_6gram.tsv` 與 `<language>.gram`。預設語言名稱為 `zh-hant-quick-2-6`，各長度的最低詞頻可用 `--min-count-2` 至 `--min-count-6` 調整。大型語料會產生大量暫存分片，建議把 `--work-dir` 放在空間充足的 SSD；中斷後以相同參數重跑即可重用完成的分片，只有確定要清除 checkpoint 時才使用 `--restart`。
+輸出包括 `zh-hant-cantonese.2_6gram.tsv` 與 `zh-hant-cantonese.gram`。預設語言名稱為 `zh-hant-cantonese`，各長度的最低詞頻可用 `--min-count-2` 至 `--min-count-6` 調整。大型語料會產生大量暫存分片，建議把 `--work-dir` 放在空間充足的 SSD；中斷後以相同參數重跑即可重用完成的分片，只有確定要清除 checkpoint 時才使用 `--restart`。
 
-產生的 `.gram` 需放進 Rime 使用者資料夾，並在對應 schema 的 grammar 設定中引用；實際設定名稱取決於所使用的 Rime distribution 與 schema。
+### 在 Rime 使用語法模型
+
+此設定取自 [Rime-Quick5-Setup](https://github.com/JACKCHAN000/Rime-Quick5-Setup) 的粵語語法模型配置：
+
+1. 把建好的 `zh-hant-cantonese.gram` 複製到 Rime 使用者資料夾根目錄。
+2. 把 [`rime-gram/examples/grammar.yaml`](rime-gram/examples/grammar.yaml) 複製到同一資料夾；其中 `grammar/language` 必須是 `zh-hant-cantonese`，與 `.gram` 檔名一致。
+3. 在要啟用模型的方案自訂檔加入以下設定；速成方案可直接參考 [`rime-gram/examples/quick5.custom.yaml`](rime-gram/examples/quick5.custom.yaml)：
+
+   ```yaml
+   patch:
+     __include: grammar:/hant-cantonese
+   ```
+
+4. 執行 Rime「重新部署」。部署後，模型會依已輸入的上下文調整候選排序；`collocation_min_length: 2` 與 `collocation_max_length: 6` 對應此工具建立的 2–6 gram。
+
+如方案的 `.custom.yaml` 已經有 `patch:`，只需把 `__include: grammar:/hant-cantonese` 合併到既有 `patch`，不要建立第二個同名 YAML key。
 
 ## 4. 提取 Rime 詞典未收錄的粵語詞語
 
@@ -146,3 +161,11 @@ cargo test --manifest-path .\frequency\Cargo.toml
 cargo test --manifest-path .\rime-gram\Cargo.toml
 cargo test --manifest-path .\phrase-mining\yue-phrase-miner\Cargo.toml
 ```
+
+## 語法模型效果
+
+以下效果圖取自 [Rime-Quick5-Setup](https://github.com/JACKCHAN000/Rime-Quick5-Setup)。`zh-hant-cantonese.gram` 會根據上下文調整候選排序，改善粵語連續輸入與整句組詞。
+
+<img width="705" height="120" alt="zh-hant-cantonese 語法模型候選效果示例一" src="https://github.com/user-attachments/assets/d8435d8c-5ac4-4fb5-bfe8-9d1a97341ca8" />
+
+<img width="1002" height="144" alt="zh-hant-cantonese 語法模型候選效果示例二" src="https://github.com/user-attachments/assets/5e84cfe0-0862-4c6b-a01d-193dc8f02a0e" />

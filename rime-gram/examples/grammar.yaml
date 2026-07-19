@@ -1,0 +1,11 @@
+# Rime configuration
+
+# 利用繁體中文及粵語語料建立的語法模型。
+hant-cantonese:
+  grammar:
+    language: zh-hant-cantonese
+    collocation_min_length: 2
+    collocation_max_length: 6
+  translator/contextual_suggestions: true
+  translator/max_homophones: 7
+  translator/max_homographs: 7
