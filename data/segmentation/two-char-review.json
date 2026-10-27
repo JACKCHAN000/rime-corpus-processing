@@ -1,0 +1,729 @@
+{
+  "reviewed_unique_terms": 845,
+  "review_method": "Luna full-list lexical review, followed by parent review; only entries with source links were externally verified.",
+  "restore": [
+    {
+      "term": "菜墩",
+      "reason": "切菜用木墩，獨立廚具名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "茶蛋",
+      "reason": "茶葉蛋的常用簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "充幣",
+      "reason": "向平台帳戶充值加密貨幣的常用操作詞。",
+      "confidence": "medium"
+    },
+    {
+      "term": "電功",
+      "reason": "電學標準物理量。",
+      "confidence": "high"
+    },
+    {
+      "term": "工服",
+      "reason": "工作服的常用簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "國獎",
+      "reason": "國家級獎項的常用簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "果奶",
+      "reason": "水果奶類飲品通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "果切",
+      "reason": "切好即食水果的商品類稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "合渣",
+      "reason": "湖北地方菜名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "黑糯",
+      "reason": "黑糯米的食材簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "喉風",
+      "reason": "中醫病證名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "活態",
+      "reason": "活態保存／傳承的常用術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "寄包",
+      "reason": "寄存行李物品的服務詞。",
+      "confidence": "high"
+    },
+    {
+      "term": "計科",
+      "reason": "計算機科學／系所簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "減保",
+      "reason": "保險中減少保額或保障的操作詞。",
+      "confidence": "medium"
+    },
+    {
+      "term": "箭館",
+      "reason": "射箭場館通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "間使",
+      "reason": "中醫經穴名。",
+      "confidence": "high"
+    },
+    {
+      "term": "菌酶",
+      "reason": "微生物來源酶的生物技術用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "控噪",
+      "reason": "控制噪聲的工程用語。",
+      "confidence": "high"
+    },
+    {
+      "term": "庫管",
+      "reason": "倉庫管理／倉管人員簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "快本",
+      "reason": "《快樂大本營》的固定簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "老奶",
+      "reason": "西南方言對年長女性或祖母的稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "力工",
+      "reason": "體力工人或體力勞動的行業用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "理石",
+      "reason": "大理石的通行簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "路工",
+      "reason": "道路工人或道路工程簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "路書",
+      "reason": "自駕旅行路線行程指南。",
+      "confidence": "medium"
+    },
+    {
+      "term": "律制",
+      "reason": "音律或法律制度語境中的專名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "碼工",
+      "reason": "程式設計師的業界／網路稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "毛娘",
+      "reason": "Cosplay 社群中製作或造型假髮者的稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "面經",
+      "reason": "求職面試經驗的常用網路詞。",
+      "confidence": "high"
+    },
+    {
+      "term": "鳥浴",
+      "reason": "供鳥類洗浴的設施或行為名。",
+      "confidence": "high"
+    },
+    {
+      "term": "女刊",
+      "reason": "女性刊物簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "牌效",
+      "reason": "卡牌遊戲效果術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "票代",
+      "reason": "票務代理人簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "普車",
+      "reason": "普通旅客列車簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "普刊",
+      "reason": "一般期刊的學術出版稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "牆暖",
+      "reason": "牆面供暖系統通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "球晶",
+      "reason": "材料科學中的球狀晶體形態。",
+      "confidence": "medium"
+    },
+    {
+      "term": "區服",
+      "reason": "按區域劃分的遊戲伺服器。",
+      "confidence": "high"
+    },
+    {
+      "term": "求改",
+      "reason": "請求修改的常用短語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "入參",
+      "reason": "程式函式／介面的輸入參數簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "入警",
+      "reason": "進入警察隊伍任職。",
+      "confidence": "medium"
+    },
+    {
+      "term": "入司",
+      "reason": "進入公司任職。",
+      "confidence": "medium"
+    },
+    {
+      "term": "色表",
+      "reason": "顏色對照表通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "申表",
+      "reason": "申請表格簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "生孩",
+      "reason": "生育孩子的動賓短語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "實生",
+      "reason": "種子繁殖所得苗木的園藝術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "手癌",
+      "reason": "網路用語，指手部操作不靈或常失誤。",
+      "confidence": "medium"
+    },
+    {
+      "term": "數電",
+      "reason": "數字電路／數字電子課程簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "書粉",
+      "reason": "喜愛某作者或書籍的讀者。",
+      "confidence": "medium"
+    },
+    {
+      "term": "刷贊",
+      "reason": "在社群平台刷取按讚數。",
+      "confidence": "medium"
+    },
+    {
+      "term": "刷脂",
+      "reason": "健身語境中減脂的常用說法。",
+      "confidence": "medium"
+    },
+    {
+      "term": "水效",
+      "reason": "用水效率／水效等級簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "稅優",
+      "reason": "稅收優惠的財經簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "司導",
+      "reason": "司機兼導遊的服務稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "速發",
+      "reason": "快速發出或發布。",
+      "confidence": "medium"
+    },
+    {
+      "term": "碎覺",
+      "reason": "網路諧音「睡覺」的口語寫法，非指零碎睡眠。",
+      "confidence": "medium"
+    },
+    {
+      "term": "台盆",
+      "reason": "衛浴商品中的台面盆類稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "探歌",
+      "reason": "Volkswagen T-Roc 在中國市場使用的車款名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "套價",
+      "reason": "套裝商品或服務的價格。",
+      "confidence": "medium"
+    },
+    {
+      "term": "套系",
+      "reason": "成套產品系列的零售業用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "題感",
+      "reason": "做題時對題型解法的直覺。",
+      "confidence": "medium"
+    },
+    {
+      "term": "題集",
+      "reason": "習題集合通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "體教",
+      "reason": "體育教育的學科／政策簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "體考",
+      "reason": "體育考試或體育升學考試簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "題設",
+      "reason": "題目給定條件的數學用語。",
+      "confidence": "high"
+    },
+    {
+      "term": "題源",
+      "reason": "考題或習題來源的教育用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "梯柱",
+      "reason": "樓梯結構柱構件名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "鐵系",
+      "reason": "鐵基材料或鐵系化合物的科技分類。",
+      "confidence": "high"
+    },
+    {
+      "term": "通版",
+      "reason": "出版／廣告業整版通用版面的稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "同崗",
+      "reason": "相同工作崗位的人事用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "童舞",
+      "reason": "兒童舞蹈通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "偷感",
+      "reason": "描述行為偷偷摸摸感的網路口語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "團期",
+      "reason": "旅行團出發日期或批次。",
+      "confidence": "medium"
+    },
+    {
+      "term": "退工",
+      "reason": "終止僱用關係的行政／人事用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "外版",
+      "reason": "海外版／外文版書刊的出版用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "外培",
+      "reason": "外部培訓簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "網調",
+      "reason": "網路調查／線上調查簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "網規",
+      "reason": "網路規劃的技術簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "細描",
+      "reason": "精細描繪的美術用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "現結",
+      "reason": "現場結算或即時結清。",
+      "confidence": "medium"
+    },
+    {
+      "term": "現網",
+      "reason": "現行網路／生產網路的資訊科技簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "項強",
+      "reason": "頸項強直的中醫症狀術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "忻府",
+      "reason": "山西忻州市忻府區的地名簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "信工",
+      "reason": "信息／資訊工程的學科或院系簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "行辦",
+      "reason": "行政辦公室／行業辦公機構簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "行標",
+      "reason": "行業標準簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "行測",
+      "reason": "行政職業能力測驗固定簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "行記",
+      "reason": "旅行見聞或行旅筆記。",
+      "confidence": "medium"
+    },
+    {
+      "term": "行研",
+      "reason": "行業研究／證券研究業界簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "修孔",
+      "reason": "修整孔洞或孔位的加工術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "續交",
+      "reason": "繼續繳交款項。",
+      "confidence": "medium"
+    },
+    {
+      "term": "選崗",
+      "reason": "選擇工作崗位。",
+      "confidence": "medium"
+    },
+    {
+      "term": "學服",
+      "reason": "學生制服／校服簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "學管",
+      "reason": "學校或學習管理簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "學紀",
+      "reason": "學校紀律簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "學考",
+      "reason": "學業水平考試固定簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "學碩",
+      "reason": "學術型碩士通行簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "血淋",
+      "reason": "中醫病證名。",
+      "confidence": "medium"
+    },
+    {
+      "term": "驗槽",
+      "reason": "建築施工基槽驗收工程術語。",
+      "confidence": "high"
+    },
+    {
+      "term": "驗純",
+      "reason": "檢驗純度的技術用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "央地",
+      "reason": "中央與地方關係的政策／行政用語。",
+      "confidence": "high"
+    },
+    {
+      "term": "洋粉",
+      "reason": "食材名稱，可指洋菜／瓊脂類凝膠材料。",
+      "confidence": "medium"
+    },
+    {
+      "term": "央人",
+      "reason": "央求別人、請人幫忙的動詞。",
+      "confidence": "medium"
+    },
+    {
+      "term": "要目",
+      "reason": "重要項目或綱要。",
+      "confidence": "medium"
+    },
+    {
+      "term": "藝理",
+      "reason": "藝術理論／藝術原理學科用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "音基",
+      "reason": "音樂基礎知識的教育／考試簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "硬編",
+      "reason": "硬編碼的技術簡稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "應事",
+      "reason": "處理事務或應對事情的書面用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "用研",
+      "reason": "使用者研究的產品設計業界簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "語雀",
+      "reason": "阿里巴巴知識管理產品固定名稱。",
+      "confidence": "high"
+    },
+    {
+      "term": "原答",
+      "reason": "原始答案簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "園服",
+      "reason": "幼兒園制服通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "運業",
+      "reason": "運輸業／交通運輸行業簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "仔翅",
+      "reason": "粵菜魚翅材料或菜式的常見稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "仔骨",
+      "reason": "粵菜豬仔骨排骨菜式。",
+      "confidence": "high"
+    },
+    {
+      "term": "仔褲",
+      "reason": "牛仔褲的口語／商品簡稱；僅保留有效跨度權重。",
+      "confidence": "medium"
+    },
+    {
+      "term": "棗奶",
+      "reason": "棗味乳飲品通稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "脹模",
+      "reason": "模具或製品膨脹變形的加工術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "正調",
+      "reason": "標準調式／調性的音樂用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "紙刊",
+      "reason": "紙本期刊出版用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "終版",
+      "reason": "文件／設計／媒體內容的最終版本。",
+      "confidence": "medium"
+    },
+    {
+      "term": "助餐",
+      "reason": "為長者或有需要者提供餐食的服務用語。",
+      "confidence": "high"
+    },
+    {
+      "term": "助管",
+      "reason": "助理管理人員或協助管理的簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "助檢",
+      "reason": "協助檢查／檢測的職務或流程簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "株式",
+      "reason": "日語公司組織名稱中的股份形式詞，見於「株式會社」。",
+      "confidence": "high"
+    },
+    {
+      "term": "主債",
+      "reason": "法律財務語境中的主債務。",
+      "confidence": "medium"
+    },
+    {
+      "term": "樁深",
+      "reason": "樁基深度的土木工程用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "準媽",
+      "reason": "準媽媽的育兒口語簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "資環",
+      "reason": "資源與環境學科／院系簡稱。",
+      "confidence": "medium"
+    },
+    {
+      "term": "版記",
+      "reason": "書刊版本記錄的出版術語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "分活",
+      "reason": "分派工作／分配活計的口語短語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "瓶喂",
+      "reason": "以奶瓶餵嬰兒的育兒用語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "振片",
+      "reason": "振動片或薄片的機械／電子元件稱呼。",
+      "confidence": "medium"
+    },
+    {
+      "term": "置空",
+      "reason": "將變數或欄位設為空值的程式用語。",
+      "confidence": "high"
+    },
+    {
+      "term": "付晒",
+      "reason": "粵語，表示款項已全部付清。",
+      "confidence": "medium"
+    },
+    {
+      "term": "啱心",
+      "reason": "粵語，表示合心意、稱心。",
+      "confidence": "medium"
+    },
+    {
+      "term": "溼咗",
+      "reason": "粵語，表示弄濕了／已濕了。",
+      "confidence": "medium"
+    },
+    {
+      "term": "託嘢",
+      "reason": "粵語中託人帶物或託付事情的短語。",
+      "confidence": "medium"
+    },
+    {
+      "term": "加鍾",
+      "reason": "粵語服務場景中加鐘延長服務的口語詞。",
+      "confidence": "medium"
+    },
+    {
+      "term": "港真",
+      "reason": "粵語網路諧音寫法，表示「講真」。",
+      "confidence": "high"
+    },
+    {
+      "term": "並表",
+      "reason": "會計機構名單中作合併報表的正式用語。",
+      "confidence": "high",
+      "source": "https://www.abchina.com/zt/AboutABC/nonghzx/fzjg/jnzykggs/jgmd2021/202104/t20210428_1994210.htm"
+    },
+    {
+      "term": "樂劇",
+      "reason": "華格納式 music drama 的音樂體裁名。",
+      "confidence": "high",
+      "source": "https://www.tso.gov.taipei/Content_List.aspx?n=E9FF6A53376F1958"
+    },
+    {
+      "term": "息息",
+      "reason": "教育部辭典收錄，指呼吸相續。",
+      "confidence": "high",
+      "source": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=104724&la=1&powerMode=0"
+    }
+  ]
+}

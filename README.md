@@ -71,6 +71,83 @@ python .\corpus\build_corpus.py --preprocess-only --work-dir <WORK_DIR>
 
 `--low-frequency-threshold` 控制一般低頻過濾，`--same-code-filter-threshold` 則處理編碼由同一字元重複組成的詞條。加上 `--keep-filtered` 可把被過濾詞條以詞頻 1 放回主要輸出。
 
+### 修正片段誤計：先重算有效詞頻，再刪除
+
+為輸入法候選重算權重時，使用邊界模式；上面的原始模式只計字串頻率，
+「新成員」仍會命中「新成」，不適合用來判斷獨立詞語的常用程度。
+
+```powershell
+.\frequency\target\release\rime-frequency.exe `
+  --corpus <CORPUS_TXT> `
+  --source <BASE_DICT_YAML> `
+  --output .\out\boundary-rebuild\base.dict.yaml `
+  --filtered-output .\out\boundary-rebuild\base.removed.tsv `
+  --tokenizer-dict .\data\segmentation\dict.txt.big `
+  --user-dict .\data\segmentation\cantonese.txt `
+  --denylist .\data\segmentation\denylist.txt `
+  --same-code-filter-threshold 1 `
+  --threads 8
+```
+
+此模式使用固定版本 `jieba-rs 0.11.0`、繁體大詞典與獨立粵語詞表，關閉 HMM。
+只在候選首尾都是 token 邊界時計數，中間可以跨多個完整 token，因此保留輸入短語。
+以 UTF-8 byte offset 對齊搜尋結果；不移除英文、emoji 或標點來拼接不相鄰的漢字。
+同詞不同編碼共享一次詞面統計。分詞先驗不採用待修正的 base 權重。
+
+刪詞規則在重算之後套用：
+
+- 明確拒絕清單：目前只有使用者指定的獨立詞條「新成」。
+- 自動片段：不在獨立分詞詞表、原始命中至少 100 次、有效命中少於 100 次且
+  少於原始命中的 1%、從未成為完整單一 token。這是保守啟發式，不是語言學定論。
+- 有效詞頻為零：依正數低頻門檻移除；「未觀察到有效用例」不等於證明詞語不存在。
+
+有效命中足夠的詞不會單因比例低而刪除，例如「啱好」「報訊」。
+不得搭配 `--keep-filtered`，避免把已拒絕片段以權重 1 加回。
+若未提供 `--tokenizer-dict`，工具仍採用舊的原始子字串模式。
+
+輸出保留 Rime header、編碼與詞條順序；權重改為有效 span 次數。
+`base.dict.audit.tsv` 記錄每個詞面的原始次數、span 次數、完整 token 次數、
+邊界拒絕次數、最終權重及原因；`base.removed.tsv` 記錄被刪除的每筆編碼項目
+（詞語、編碼、原權重、最終權重）。`raw = span + rejected`，token 次數不另行加到 span。
+
+分詞仍可能漏掉巢狀好詞，或放過全單字切分片段；請保留原檔並檢查刪除清單。
+回歸測試涵蓋案例不代表全語料 precision/recall 已經過人工標註驗證。
+
+```powershell
+cargo test --manifest-path .\frequency\Cargo.toml
+cargo build --release --manifest-path .\frequency\Cargo.toml
+python .\tests\test_boundary_frequency.py
+```
+
+分詞資源來源與重現方式見 [`data/segmentation/README.md`](data/segmentation/README.md)。
+
+兩字詞的人工／代理覆核例外可在計數完成後套用，不改動分詞結果：
+
+```powershell
+python .\corpus\restore_reviewed_two_char.py `
+  --directory .\out\boundary-rebuild `
+  --review .\data\segmentation\two-char-review.json
+python .\corpus\verify_boundary_output.py `
+  --directory .\out\boundary-rebuild --corpus <CORPUS_TXT>
+```
+
+恢復項目沿用有效 span 次數；若有效次數為零，僅以保留底值 1 加回，
+不將舊的子字串次數當成有效詞頻。覆核狀態記為 `reviewed_keep`，
+恢復理由及權重來源記錄於 `two-char-restored.tsv`，前一版檔案留在
+`before-two-char-review/`。此例外清單不會把「新成」加回。
+重新執行完整計數後，需再次套用覆核步驟。
+
+### 字符模型與候選詞典分開處理
+
+`.gram` 描述字符上下文，本來就允許跨詞字符片段。刪除獨立候選「新成」不代表
+應刪除「新成員」或其字符上下文；不能將候選詞典的刪除清單套到所有字符 n-gram。
+
+`corpus/rebuild_cached_grammar.py` 可核對既有 512 個完成分片、各分片筆數、
+語料 byte 範圍及匯出 TSV 的 SHA-256，再重新編譯 `.gram`，節省重建巨大暫存分片的空間。
+這是**沿用字符統計重新編譯**，不是重新掃描語料統計字符頻次。
+舊 checkpoint 未記錄語料 hash，故只檢查大小及範圍，不能證明內容相同；
+若原始語料已變更，應使用第 3 節的完整重建流程及新的工作目錄。
+
 ## 3. 建立 Rime 2–6 gram
 
 先用小型語料或 `--skip-build` 驗證統計流程：

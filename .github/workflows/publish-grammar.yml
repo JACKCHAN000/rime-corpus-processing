@@ -1,0 +1,39 @@
+name: Publish Cantonese grammar
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-grammar.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grammar-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify the pinned model
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            'https://raw.githubusercontent.com/JACKCHAN000/Rime-Quick5-Setup/b7c9405f0edaf168e2413f9290d123a6ccee0f1a/zh-hant-cantonese.gram' \
+            --output "$RUNNER_TEMP/zh-hant-cantonese.gram"
+          echo "3c3f8ba2933be62daa4e58a7f9777e6db292a896ba374d156a0c80c6072660ef  $RUNNER_TEMP/zh-hant-cantonese.gram" | sha256sum --check
+      - name: Replace the grammar release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view grammar --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload grammar "$RUNNER_TEMP/zh-hant-cantonese.gram" \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/grammar" \
+            --jq '.assets[] | select(.name == "zh-hant-cantonese.gram") | .digest')
+          test "$actual" = 'sha256:3c3f8ba2933be62daa4e58a7f9777e6db292a896ba374d156a0c80c6072660ef'

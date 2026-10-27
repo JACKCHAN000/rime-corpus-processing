@@ -8,10 +8,22 @@ use anyhow::{bail, Context, Result};
 use clap::Parser;
 use indicatif::{ProgressBar, ProgressStyle};
 use memmap2::Mmap;
+mod boundary;
 
 #[derive(Debug, Parser)]
 #[command(about = "Count dictionary terms of any length in a large corpus with Aho-Corasick")]
 struct Args {
+    /// Independent Jieba dictionary; enables word-boundary counting instead of raw substrings.
+    #[arg(long)]
+    tokenizer_dict: Option<PathBuf>,
+    /// Additional independent Cantonese lexicon in Jieba format.
+    #[arg(long)]
+    user_dict: Option<PathBuf>,
+    /// Explicit rejected terms, one per line.
+    #[arg(long)]
+    denylist: Option<PathBuf>,
+    #[arg(long, default_value_t = 8)]
+    threads: usize,
     /// UTF-8 corpus to scan once.
     #[arg(long)]
     corpus: PathBuf,
@@ -54,12 +66,25 @@ fn main() -> Result<()> {
     let patterns = collect_patterns(&document)?;
     println!("[patterns] {} unique CJK terms", patterns.len());
 
-    let counts = count_patterns(&args.corpus, &patterns)?;
+    let counts = if args.tokenizer_dict.is_some() {
+        boundary::run(&args, &patterns)?
+    } else {
+        count_patterns(&args.corpus, &patterns)?
+    };
     write_results(&args, &document, &patterns, &counts)?;
     Ok(())
 }
 
 fn validate_args(args: &Args) -> Result<()> {
+    if args.tokenizer_dict.is_some() && args.keep_filtered {
+        bail!("--keep-filtered would restore rejected fragments; omit it in boundary mode");
+    }
+    if args.tokenizer_dict.is_some() && args.low_frequency_threshold == 0 {
+        bail!("boundary mode requires a positive low-frequency threshold");
+    }
+    if args.tokenizer_dict.is_none() && (args.user_dict.is_some() || args.denylist.is_some()) {
+        bail!("--user-dict and --denylist require --tokenizer-dict");
+    }
     if !args.corpus.is_file() {
         bail!("corpus not found: {}", args.corpus.display());
     }
