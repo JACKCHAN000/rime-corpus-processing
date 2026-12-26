@@ -1,0 +1,26 @@
+name: Verify grammar release
+
+# The model is built outside CI (see docs/TECHNICAL.md) and uploaded by hand.
+# This job only checks that the published asset is the documented file; it never changes the release.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-grammar.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and check the published model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download grammar --repo "$GITHUB_REPOSITORY" --pattern zh-hant-cantonese.gram
+          echo "60c9e7bc9ca3433822c69bcb905ac13c94b15c54fa4e70333ee4eecd58e267de  zh-hant-cantonese.gram" | sha256sum --check
