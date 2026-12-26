@@ -1,11 +1,16 @@
 # Rime configuration
 
 # 利用繁體中文及粵語語料建立的語法模型。
+# 罰分是配合 release 的 zh-hant-cantonese.gram 調校的，請與模型一起更換。
 hant-cantonese:
   grammar:
     language: zh-hant-cantonese
-    collocation_min_length: 2
-    collocation_max_length: 6
+    collocation_min_length: 3
+    collocation_max_length: 4
+    collocation_penalty: -12
+    weak_collocation_penalty: -18
+    non_collocation_penalty: -13
+    rear_penalty: -20
   translator/contextual_suggestions: true
   translator/max_homophones: 7
   translator/max_homographs: 7

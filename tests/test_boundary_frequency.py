@@ -1,12 +1,13 @@
 """Integration checks for the release executable; no external corpus required."""
 import csv
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXE = ROOT / 'frequency/target/release/rime-frequency.exe'
+EXE = ROOT / 'frequency/target/release' / ('rime-frequency.exe' if os.name == 'nt' else 'rime-frequency')
 
 
 class BoundaryFrequencyTests(unittest.TestCase):
